@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Visualizador PEAGA</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+
+      <div class="brand brand-vertical">
+        <img src="assets/logo-municipio.png" class="sidebar-logo" alt="Logo Municipio">
+
+        <div class="brand-title">
+          <h2>PEAGA</h2>
+          <p>2024–2027</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section-title">FILTROS</div>
+
+      <div class="filter-box">
+        <label for="filtroSemestre">Semestre</label>
+        <select id="filtroSemestre"></select>
+      </div>
+
+      <div class="sidebar-section-title">COMPROMISOS</div>
+
+      <div id="menuCompromisos" class="commitment-menu"></div>
+
+      <div class="info-box">
+        <h4>¿Qué significan los estados?</h4>
+
+        <div class="legend-item">
+          <span class="dot ahead-dot"></span>
+          <div>
+            <strong>Adelantado</strong>
+            <p>Más de 10 puntos por encima del esperado.</p>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <span class="dot ok-dot"></span>
+          <div>
+            <strong>En línea</strong>
+            <p>Dentro de ±10 puntos del esperado.</p>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <span class="dot review-dot"></span>
+          <div>
+            <strong>Revisar</strong>
+            <p>Entre 10 y 25 puntos por debajo.</p>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <span class="dot critical-dot"></span>
+          <div>
+            <strong>Crítico</strong>
+            <p>Más de 25 puntos por debajo.</p>
+          </div>
+        </div>
+
+        <div class="legend-item">
+          <span class="dot done-dot"></span>
+          <div>
+            <strong>Cumplido</strong>
+            <p>Avance reportado igual al 100%.</p>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <h1>Visualizador de Avances PEAGA</h1>
+          <p>Seguimiento por compromiso, hito y responsable</p>
+        </div>
+
+        <div class="top-actions">
+          <span>Periodo seleccionado</span>
+          <div class="period-badge" id="periodoActual">Cargando...</div>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-icon">👥</div>
+          <div>
+            <span>Total compromisos</span>
+            <strong id="compromisos">0</strong>
+            <p>Compromisos activos</p>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-pink">
+          <div class="kpi-icon">🚩</div>
+          <div>
+            <span>Total hitos</span>
+            <strong id="hitos">0</strong>
+            <p>Hitos en seguimiento</p>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-green">
+          <div class="kpi-icon">📊</div>
+          <div>
+            <span>Promedio real alcanzado</span>
+            <strong id="avanceReal">0%</strong>
+            <p>Avance promedio real</p>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-orange">
+          <div class="kpi-icon">🎯</div>
+          <div>
+            <span>Proyección PEAGA</span>
+            <strong id="avanceEsperado">0%</strong>
+            <p>Avance esperado</p>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-teal">
+          <div class="kpi-icon">⚖️</div>
+          <div>
+            <span>Real - esperado</span>
+            <strong id="brecha">0%</strong>
+            <p>Brecha de avance</p>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-status">
+          <div class="kpi-icon">✅</div>
+          <div>
+            <span>Estado general</span>
+            <strong id="estadoGeneral">-</strong>
+            <p id="estadoDescripcion">Rendimiento del periodo</p>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-risk">
+          <div class="kpi-icon">⚠️</div>
+          <div>
+            <span>Compromisos en riesgo</span>
+            <strong id="compromisosRiesgo">0</strong>
+            <p id="porcentajeRiesgo">Requieren atención</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section id="resumenGeneral">
+
+        <section class="dashboard-row row-main">
+
+          <div class="panel panel-bars">
+            <div class="panel-header">
+              <div>
+                <h3>Avance promedio por compromiso</h3>
+                <p>Comparación contra la proyección PEAGA</p>
+              </div>
+            </div>
+            <canvas id="graficoCompromisos"></canvas>
+          </div>
+
+          <div class="panel panel-donut">
+            <div class="panel-header">
+              <div>
+                <h3>Estado de hitos</h3>
+                <p>Distribución de hitos por estado</p>
+              </div>
+            </div>
+            <canvas id="graficoEstados"></canvas>
+          </div>
+
+          <div class="panel panel-status-summary">
+            <div class="panel-header">
+              <div>
+                <h3>Resumen de estados</h3>
+                <p>Conteo y participación</p>
+              </div>
+            </div>
+
+            <div class="status-grid">
+              <div class="status-box done-box">
+                <span>Cumplido</span>
+                <strong id="resCumplido">0</strong>
+                <p id="resCumplidoPct">0%</p>
+              </div>
+
+              <div class="status-box ahead-box">
+                <span>Adelantado</span>
+                <strong id="resAdelantado">0</strong>
+                <p id="resAdelantadoPct">0%</p>
+              </div>
+
+              <div class="status-box ok-box">
+                <span>En línea</span>
+                <strong id="resLinea">0</strong>
+                <p id="resLineaPct">0%</p>
+              </div>
+
+              <div class="status-box review-box">
+                <span>Revisar</span>
+                <strong id="resRevisar">0</strong>
+                <p id="resRevisarPct">0%</p>
+              </div>
+
+              <div class="status-box critical-box">
+                <span>Crítico</span>
+                <strong id="resCritico">0</strong>
+                <p id="resCriticoPct">0%</p>
+              </div>
+
+              <div class="status-box empty-box">
+                <span>Sin información</span>
+                <strong id="resSinInfo">0</strong>
+                <p id="resSinInfoPct">0%</p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="dashboard-row row-secondary">
+
+          <div class="panel panel-responsables">
+            <div class="panel-header">
+              <div>
+                <h3>Avance promedio por responsable</h3>
+                <p>Responsables según promedio de avance</p>
+              </div>
+            </div>
+            <canvas id="graficoResponsables"></canvas>
+          </div>
+
+          <div class="panel panel-tendencia">
+            <div class="panel-header">
+              <div>
+                <h3>Tendencia del avance promedio</h3>
+                <p>Avance real comparado con proyección PEAGA</p>
+              </div>
+            </div>
+            <canvas id="graficoTendencia"></canvas>
+          </div>
+
+        </section>
+
+        <section class="table-panel seguimiento-panel">
+
+          <div class="table-header">
+            <div>
+              <h3>Seguimiento visual por compromiso</h3>
+              <p>Resumen ejecutivo por compromiso, estado y brecha</p>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>Compromiso</th>
+                  <th>Avance promedio</th>
+                  <th>Estado</th>
+                  <th>Brecha</th>
+                  <th>Hitos</th>
+                  <th>Cumplido</th>
+                  <th>Adelantado</th>
+                  <th>En línea</th>
+                  <th>Revisar</th>
+                  <th>Crítico</th>
+                  <th>Sin info.</th>
+                </tr>
+              </thead>
+
+              <tbody id="tablaResumenCompromisos"></tbody>
+            </table>
+          </div>
+
+        </section>
+
+      </section>
+
+      <section id="detalleCompromiso" class="commitment-detail">
+
+        <div class="detail-header">
+          <div>
+            <span class="detail-label">Vista seleccionada</span>
+            <h2 id="detalleTitulo">Compromiso</h2>
+            <p id="detalleMeta">Meta del compromiso</p>
+          </div>
+
+          <div class="detail-metrics">
+            <div>
+              <span>Hitos</span>
+              <strong id="detalleHitos">0</strong>
+            </div>
+
+            <div>
+              <span>Responsables</span>
+              <strong id="detalleResponsables">0</strong>
+            </div>
+
+            <div>
+              <span>Avance</span>
+              <strong id="detalleAvance">0%</strong>
+            </div>
+
+            <div>
+              <span>Estado</span>
+              <strong id="detalleEstado">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="tarjetasHitos" class="milestone-cards"></div>
+
+      </section>
+
+      <section class="table-panel">
+
+        <div class="table-header">
+          <div>
+            <h3>Detalle de hitos</h3>
+            <p>Seguimiento individual de avance, brecha y estado</p>
+          </div>
+
+          <div class="table-actions">
+            <input id="buscadorTabla" type="text" placeholder="Buscar en la tabla...">
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Compromiso</th>
+                <th>Hito</th>
+                <th>Responsable</th>
+                <th>Avance</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+
+            <tbody id="tablaHitos"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
