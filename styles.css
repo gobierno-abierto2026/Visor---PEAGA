@@ -690,3 +690,290 @@ repeat(2,1fr);
 }
 
 }
+
+/* =========================================================
+   ARTICULACIÓN PEAGA - PMDOT
+========================================================= */
+
+.commitment-menu-label {
+  margin: 16px 4px 6px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.pmdot-view {
+  margin-bottom: 24px;
+}
+
+.pmdot-header {
+  background: white;
+  border-radius: 18px 18px 0 0;
+  padding: 24px 28px 18px;
+  border: 1px solid #dbe3ee;
+  border-bottom: none;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, .06);
+}
+
+.pmdot-eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+
+.pmdot-header h2 {
+  color: #0f172a;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.pmdot-header p {
+  max-width: 980px;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pmdot-table-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #dbe3ee;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, .06);
+}
+
+.pmdot-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pmdot-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.pmdot-table thead th {
+  padding: 15px 20px;
+  background: #2d427b;
+  color: white;
+  border-right: 1px solid rgba(255, 255, 255, .35);
+  font-size: 16px;
+  font-weight: 900;
+  text-align: center;
+  text-transform: none;
+}
+
+.pmdot-table thead th:first-child {
+  width: 34%;
+}
+
+.pmdot-table thead th:last-child {
+  width: 66%;
+  border-right: none;
+}
+
+.pmdot-row {
+  position: relative;
+  cursor: pointer;
+  transition:
+    background-color .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease;
+}
+
+.pmdot-row td {
+  padding: 20px 22px;
+  border-right: 1px solid #aebbd3;
+  border-bottom: 1px solid #aebbd3;
+  background: white;
+  vertical-align: middle;
+}
+
+.pmdot-row td:last-child {
+  border-right: none;
+}
+
+.pmdot-row:last-child td {
+  border-bottom: none;
+}
+
+.pmdot-row:hover td {
+  background: #f4f7ff;
+}
+
+.pmdot-row:hover {
+  box-shadow: inset 5px 0 0 #2563eb;
+}
+
+.pmdot-row:focus {
+  outline: none;
+}
+
+.pmdot-row:focus td {
+  background: #eef4ff;
+}
+
+.pmdot-axis-cell {
+  color: #243b78;
+}
+
+.pmdot-axis-name {
+  display: block;
+  max-width: 360px;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.pmdot-commitment-content {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.pmdot-commitment-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 116px;
+  padding: 7px 11px;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.pmdot-commitment-name {
+  color: #20356f;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.pmdot-row-action {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity .18s ease,
+    transform .18s ease;
+}
+
+.pmdot-row:hover .pmdot-row-action,
+.pmdot-row:focus .pmdot-row-action {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.pmdot-table-help {
+  padding: 12px 20px;
+  background: #f8fafc;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12px;
+  text-align: right;
+}
+
+.pmdot-footer {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #475569;
+  font-size: 13px;
+  text-align: center;
+}
+
+.pmdot-footer p:first-child::after {
+  content: " ·";
+}
+
+.pmdot-empty {
+  padding: 40px 20px;
+  color: #475569;
+  text-align: center;
+}
+
+.pmdot-empty strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.pmdot-empty p {
+  font-size: 13px;
+}
+
+.summary-commitment-row {
+  cursor: pointer;
+}
+
+.summary-commitment-row:focus {
+  outline: 2px solid #60a5fa;
+  outline-offset: -2px;
+}
+
+/* Ajustes de la vista PMDOT en pantallas medianas */
+
+@media (max-width: 1200px) {
+  .pmdot-commitment-content {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .pmdot-commitment-number {
+    width: max-content;
+  }
+
+  .pmdot-row-action {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Ajustes de la vista PMDOT en móviles */
+
+@media (max-width: 700px) {
+  .pmdot-header {
+    padding: 20px;
+  }
+
+  .pmdot-header h2 {
+    font-size: 23px;
+  }
+
+  .pmdot-table {
+    min-width: 760px;
+  }
+
+  .pmdot-table thead th,
+  .pmdot-row td {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .pmdot-footer {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pmdot-footer p:first-child::after {
+    content: "";
+  }
+}
